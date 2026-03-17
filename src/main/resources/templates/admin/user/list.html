@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head th:replace="~{layout :: head}"></head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <ul th:replace="~{layout :: sidebar}"></ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+
+                <nav th:replace="~{layout :: topbar}"></nav>
+
+                <div class="container-fluid">
+                    <h1 class="h3 mb-2 text-gray-800">Danh sách người dùng</h1>
+                    <p class="mb-4">Quản lý tất cả tài khoản đăng ký và đăng nhập hệ thống.</p>
+
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Danh sách Người dùng</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Username</th>
+                                            <th>Email</th>
+                                            <th>SĐT</th>
+                                            <th>Loại TK</th>
+                                            <th>Vai trò</th>
+                                            <th>Hành động</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="user : ${users}">
+                                            <td th:text="${user.id}"></td>
+                                            <td th:text="${user.username}"></td>
+                                            <td th:text="${user.email}"></td>
+                                            <td th:text="${user.phone ?: 'Chưa cập nhật'}"></td>
+                                            <td>
+                                                <span th:if="${user.provider.name() == 'GOOGLE'}" class="badge badge-danger">Google</span>
+                                                <span th:if="${user.provider.name() == 'LOCAL'}" class="badge badge-secondary">Thường</span>
+                                            </td>
+                                            <td>
+                                                <span th:each="role : ${user.roles}" th:text="${role.name} + ' '" class="badge badge-info mr-1"></span>
+                                            </td>
+                                            <td>
+                                                <a th:href="@{/admin/users/delete/{id}(id=${user.id})}" 
+                                                   onclick="return confirm('Bạn có chắc muốn xóa user này? Hành động này sẽ xóa cả lịch sử mua hàng!');"
+                                                   class="btn btn-danger btn-sm">
+                                                    <i class="fas fa-trash"></i> Xóa
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <footer th:replace="~{layout :: footer}"></footer>
+
+        </div>
+
+    </div>
+
+    <div th:replace="~{layout :: scripts}"></div>
+
+</body>
+
+</html>

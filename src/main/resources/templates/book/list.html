@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
+
+<head th:replace="~{layout :: head}"></head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <ul th:replace="~{layout :: sidebar}"></ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+
+                <nav th:replace="~{layout :: topbar}"></nav>
+
+                <div class="container-fluid">
+
+                    <h1 class="h3 mb-2 text-gray-800">My Book List</h1>
+                    <p class="mb-4">Quản lý danh sách sách trong hệ thống.</p>
+
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+
+                            <a th:href="@{/books/add}" class="btn btn-primary btn-icon-split btn-sm"
+                                sec:authorize="hasAnyAuthority('ADMIN')">
+                                <span class="icon text-white-50"><i class="fas fa-plus"></i></span>
+                                <span class="text">Add New Book</span>
+                            </a>
+
+                            <form
+                                class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search"
+                                th:action="@{/books/search}" method="get">
+                                <div class="input-group">
+                                    <input type="text" class="form-control bg-light border-0 small"
+                                        placeholder="Search for..." aria-label="Search" name="keyword"
+                                        th:value="${keyword}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-primary" type="submit">
+                                            <i class="fas fa-search fa-sm"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th style="width: 100px;">Hình ảnh</th>
+                                            <th>Title</th>
+                                            <th>Title</th>
+                                            <th>Author</th>
+                                            <th>Price</th>
+                                            <th>Category</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="book : ${books}">
+                                            <td th:text="${book.id}"></td>
+
+                                            <td class="text-center">
+                                                <img th:if="${book.image != null and book.image != ''}"
+                                                    th:src="@{'/images/' + ${book.image}}" alt="Cover"
+                                                    style="width: 60px; height: auto; border-radius: 5px; border: 1px solid #ddd; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+
+                                                <span th:if="${book.image == null or book.image == ''}"
+                                                    class="text-gray-400">
+                                                    <i class="fas fa-image fa-2x"></i>
+                                                </span>
+                                            </td>
+                                            <td th:text="${book.title}" class="font-weight-bold"></td>
+                                            <td th:text="${book.author}"></td>
+                                            <td th:text="${#numbers.formatDecimal(book.price, 0, 'POINT', 0, 'COMMA')}">
+                                            </td>
+                                            <td th:text="${book.category != null ? book.category.name : 'N/A'}"></td>
+
+                                            <td style="white-space: nowrap;">
+                                                <a th:href="@{/books/edit/{id}(id=${book.id})}"
+                                                    class="btn btn-info btn-circle btn-sm"
+                                                    sec:authorize="hasAnyAuthority('ADMIN')" title="Edit">
+                                                    <i class="fas fa-pen"></i>
+                                                </a>
+
+                                                <a th:href="@{/books/delete/{id}(id=${book.id})}"
+                                                    class="btn btn-danger btn-circle btn-sm"
+                                                    sec:authorize="hasAnyAuthority('ADMIN')"
+                                                    onclick="return confirm('Bạn có chắc muốn xóa?')" title="Delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+
+                                                <form th:action="@{/books/add-to-cart}" method="post" class="d-inline">
+                                                    <input type="hidden" name="id" th:value="${book.id}">
+                                                    <input type="hidden" name="name" th:value="${book.title}">
+                                                    <input type="hidden" name="price" th:value="${book.price}">
+                                                    <button type="submit" class="btn btn-success btn-circle btn-sm"
+                                                        onclick="return confirm('Thêm vào giỏ?')" title="Add to Cart">
+                                                        <i class="fas fa-cart-plus"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <style>
+                                /* Container bao ngoài để canh giữa màn hình */
+                                .my-pagination-wrapper {
+                                    display: flex;
+                                    justify-content: center;
+                                    /* Canh giữa chiều ngang */
+                                    align-items: center;
+                                    width: 100%;
+                                    margin-top: 30px;
+                                    margin-bottom: 20px;
+                                }
+
+                                /* Danh sách các nút (UL) - Bắt buộc nằm ngang bằng Flexbox */
+                                .my-pagination-list {
+                                    display: flex !important;
+                                    /* Quan trọng: Ép nằm ngang */
+                                    flex-direction: row !important;
+                                    /* Xếp theo hàng ngang */
+                                    list-style: none !important;
+                                    /* Bỏ dấu chấm */
+                                    padding: 0;
+                                    margin: 0;
+                                    gap: 5px;
+                                    /* Khoảng cách giữa các nút */
+                                }
+
+                                /* Style cho từng nút bấm */
+                                .my-page-link {
+                                    display: block;
+                                    padding: 8px 12px;
+                                    color: #4e73df;
+                                    background-color: #fff;
+                                    border: 1px solid #dddfeb;
+                                    border-radius: 5px;
+                                    text-decoration: none;
+                                    transition: all 0.2s;
+                                    font-weight: 500;
+                                }
+
+                                /* Trạng thái đang chọn (Active) */
+                                .my-page-item.active .my-page-link {
+                                    background-color: #4e73df;
+                                    color: white;
+                                    border-color: #4e73df;
+                                }
+
+                                /* Trạng thái bị vô hiệu (Disabled) */
+                                .my-page-item.disabled .my-page-link {
+                                    background-color: #eaecf4;
+                                    color: #858796;
+                                    pointer-events: none;
+                                }
+
+                                /* Hiệu ứng hover */
+                                .my-page-item:not(.active):not(.disabled):hover .my-page-link {
+                                    background-color: #eaecf4;
+                                }
+                            </style>
+
+                            <div class="my-pagination-wrapper" th:if="${totalPages > 0}">
+                                <nav aria-label="Page navigation">
+                                    <ul class="my-pagination-list">
+
+                                        <li class="my-page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                                            <a class="my-page-link"
+                                                th:href="@{/books(pageNo=${currentPage - 1}, keyword=${keyword})}">
+                                                <span>&laquo;</span>
+                                            </a>
+                                        </li>
+
+                                        <li class="my-page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                                            th:classappend="${currentPage == i} ? 'active'"
+                                            th:if="${i >= currentPage - 2 and i <= currentPage + 2}">
+
+                                            <a class="my-page-link" th:href="@{/books(pageNo=${i}, keyword=${keyword})}"
+                                                th:text="${i + 1}">1</a>
+                                        </li>
+
+                                        <li class="my-page-item"
+                                            th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+                                            <a class="my-page-link"
+                                                th:href="@{/books(pageNo=${currentPage + 1}, keyword=${keyword})}">
+                                                <span>&raquo;</span>
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <footer th:replace="~{layout :: footer}"></footer>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: scripts}"></div>
+
+</body>
+
+</html>

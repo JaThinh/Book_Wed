@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{layout :: head}"></head>
+<body id="page-top">
+    <div id="wrapper">
+        <ul th:replace="~{layout :: sidebar}"></ul>
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav th:replace="~{layout :: topbar}"></nav>
+                
+                <div class="container-fluid">
+                    <h1 class="h3 mb-4 text-gray-800" th:text="${pageTitle}">Quản lý Danh mục</h1>
+                    
+                    <div class="card shadow mb-4">
+                        <div class="card-body">
+                            <form th:action="@{/categories/save}" th:object="${category}" method="post">
+                                <input type="hidden" th:field="*{id}">
+                                
+                                <div class="form-group">
+                                    <label for="name">Tên Danh Mục <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="name" th:field="*{name}" required>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i> Lưu lại
+                                </button>
+                                <a href="/categories" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left"></i> Quay lại
+                                </a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer th:replace="~{layout :: footer}"></footer>
+        </div>
+    </div>
+    <div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

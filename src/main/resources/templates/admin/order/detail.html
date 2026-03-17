@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head th:replace="~{layout :: head}"></head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <ul th:replace="~{layout :: sidebar}"></ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+
+                <nav th:replace="~{layout :: topbar}"></nav>
+
+                <div class="container-fluid">
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <a href="/admin/orders" class="btn btn-secondary mb-3">
+                                <i class="fas fa-arrow-left"></i> Quay lại
+                            </a>
+                            <h1 class="h3 mb-2 text-gray-800">Chi tiết đơn hàng #<span th:text="${invoice.id}"></span></h1>
+                        </div>
+                    </div>
+
+                    <!-- Thông tin khách hàng và đơn hàng -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card shadow">
+                                <div class="card-header bg-primary text-white">
+                                    <h6 class="m-0 font-weight-bold">Thông tin khách hàng</h6>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Tên khách hàng:</strong> <span th:text="${invoice.user?.username}"></span></p>
+                                    <p><strong>Email:</strong> <span th:text="${invoice.user?.email}"></span></p>
+                                    <p><strong>Điện thoại:</strong> <span th:text="${invoice.user?.phone}"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card shadow">
+                                <div class="card-header bg-info text-white">
+                                    <h6 class="m-0 font-weight-bold">Thông tin đơn hàng</h6>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Ngày đặt:</strong> <span th:text="${#dates.format(invoice.invoiceDate, 'dd/MM/yyyy HH:mm')}"></span></p>
+                                    <p><strong>Mã hóa đơn:</strong> #<span th:text="${invoice.id}"></span></p>
+                                    <p><strong>Tổng tiền:</strong> <span class="text-success font-weight-bold" th:text="${#numbers.formatDecimal(invoice.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cập nhật trạng thái -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card shadow">
+                                <div class="card-header bg-warning text-white">
+                                    <h6 class="m-0 font-weight-bold">Cập nhật trạng thái</h6>
+                                </div>
+                                <div class="card-body">
+                                    <form th:action="@{/admin/orders/{id}/status(id=${invoice.id})}" method="post">
+                                        <div class="form-group">
+                                            <label for="status">Trạng thái đơn hàng:</label>
+                                            <select class="form-control" id="status" name="status">
+                                                <option th:selected="${invoice.status == T(canhan.plgthinhja.constants.OrderStatus).COMPLETED}" value="COMPLETED">Hoàn thành</option>
+                                                <option th:selected="${invoice.status == T(canhan.plgthinhja.constants.OrderStatus).PENDING}" value="PENDING">Đang xử lý</option>
+                                                <option th:selected="${invoice.status == T(canhan.plgthinhja.constants.OrderStatus).CANCELLED}" value="CANCELLED">Đã hủy</option>
+                                            </select>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Lưu thay đổi
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chi tiết sản phẩm -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Chi tiết sản phẩm</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" width="100%" cellspacing="0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Tên sách</th>
+                                            <th>Số lượng</th>
+                                            <th>Đơn giá</th>
+                                            <th>Thành tiền</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="itemInvoice : ${invoice.itemInvoices}">
+                                            <td th:text="${itemInvoice.book?.title}"></td>
+                                            <td class="text-center" th:text="${itemInvoice.quantity}"></td>
+                                            <td class="text-right" th:text="${#numbers.formatDecimal(itemInvoice.book?.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                                            <td class="text-right font-weight-bold text-success" th:text="${#numbers.formatDecimal(itemInvoice.book?.price * itemInvoice.quantity, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="3" class="text-right font-weight-bold">Tổng cộng:</td>
+                                            <td class="text-right font-weight-bold text-success h5" th:text="${#numbers.formatDecimal(invoice.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút xóa -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <a th:href="@{/admin/orders/delete/{id}(id=${invoice.id})}" 
+                               onclick="return confirm('Bạn có chắc muốn xóa đơn hàng này?');"
+                               class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Xóa đơn hàng
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer th:replace="~{layout :: footer}"></footer>
+        </div>
+
+    </div>
+
+    <div th:replace="~{layout :: scripts}"></div>
+
+</body>
+
+</html>

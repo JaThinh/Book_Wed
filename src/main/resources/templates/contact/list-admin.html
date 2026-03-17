@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head th:replace="~{layout :: head}"></head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <ul th:replace="~{layout :: sidebar}"></ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav th:replace="~{layout :: topbar}"></nav>
+
+                <div class="container-fluid">
+                    <h1 class="h3 mb-2 text-gray-800">Quản lý Góp ý & Liên hệ</h1>
+                    <p class="mb-4">Danh sách ý kiến đóng góp từ khách hàng.</p>
+
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Hộp thư đến</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Người gửi</th>
+                                            <th>Email</th>
+                                            <th>Ngày gửi</th>
+                                            <th>Nội dung</th>
+                                            <th class="text-center">Hành động</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="contact : ${contacts}">
+                                            <td th:text="${contact.id}"></td>
+                                            <td th:text="${contact.name}" class="font-weight-bold"></td>
+                                            <td>
+                                                <a th:href="'mailto:' + ${contact.email}" th:text="${contact.email}"></a>
+                                            </td>
+                                            <td th:text="${#dates.format(contact.date, 'dd/MM/yyyy HH:mm')}"></td>
+                                            <td th:text="${contact.message}"></td>
+                                            
+                                            <td class="text-center" style="white-space: nowrap;">
+                                                <a th:href="'mailto:' + ${contact.email}" 
+                                                   class="btn btn-primary btn-circle btn-sm" title="Trả lời">
+                                                    <i class="fas fa-reply"></i>
+                                                </a>
+                                                <a th:href="@{/admin/contacts/delete/{id}(id=${contact.id})}" 
+                                                   class="btn btn-danger btn-circle btn-sm"
+                                                   onclick="return confirm('Bạn chắc chắn muốn xóa góp ý này?')" title="Xóa">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        
+                                        <tr th:if="${#lists.isEmpty(contacts)}">
+                                            <td colspan="6" class="text-center py-4 text-gray-500">
+                                                <i class="fas fa-inbox fa-3x mb-3"></i><br>
+                                                Chưa có thư góp ý nào.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <footer th:replace="~{layout :: footer}"></footer>
+        </div>
+    </div>
+    <div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

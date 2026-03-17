@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head th:replace="~{layout :: head}"></head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <ul th:replace="~{layout :: sidebar}"></ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+
+                <nav th:replace="~{layout :: topbar}"></nav>
+
+                <div class="container-fluid">
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h1 class="h3 mb-2 text-gray-800">Quản lý đơn hàng</h1>
+                            <p class="text-gray-600">Xem, sửa, xóa các đơn hàng của khách</p>
+                        </div>
+                    </div>
+
+                    <!-- Thống kê -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card border-left-primary shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="text-primary font-weight-bold text-uppercase mb-1">Tổng đơn hàng</div>
+                                    <div class="h3 mb-0 text-gray-800" th:text="${totalOrders}">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách đơn hàng -->
+                    <div th:if="${invoices != null and invoices.size() > 0}" class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Danh sách đơn hàng</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" width="100%" cellspacing="0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Mã HĐ</th>
+                                            <th>Khách hàng</th>
+                                            <th>Ngày đặt</th>
+                                            <th>Tổng tiền</th>
+                                            <th>Hành động</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="invoice : ${invoices}">
+                                            <td class="font-weight-bold">#<span th:text="${invoice.id}"></span></td>
+                                            <td th:text="${invoice.user?.username}"></td>
+                                            <td th:text="${#dates.format(invoice.invoiceDate, 'dd/MM/yyyy HH:mm')}"></td>
+                                            <td class="text-right font-weight-bold text-success">
+                                                <span th:text="${#numbers.formatDecimal(invoice.price, 0, 'COMMA', 0, 'POINT')}"></span> VNĐ
+                                            </td>
+                                            <td>
+                                                <a th:href="@{/admin/orders/{id}(id=${invoice.id})}" class="btn btn-info btn-sm mr-2">
+                                                    <i class="fas fa-eye"></i> Xem
+                                                </a>
+                                                <a th:href="@{/admin/orders/delete/{id}(id=${invoice.id})}" 
+                                                   onclick="return confirm('Bạn có chắc muốn xóa đơn hàng này?');"
+                                                   class="btn btn-danger btn-sm">
+                                                    <i class="fas fa-trash"></i> Xóa
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Không có đơn hàng -->
+                    <div th:if="${invoices == null or invoices.size() == 0}" class="text-center mt-5">
+                        <div class="card shadow mb-4 py-5">
+                            <div class="card-body">
+                                <i class="fas fa-inbox fa-4x text-gray-300 mb-3"></i>
+                                <h3>Chưa có đơn hàng nào!</h3>
+                                <p class="text-gray-600">Hiện tại không có đơn hàng trong hệ thống.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer th:replace="~{layout :: footer}"></footer>
+        </div>
+
+    </div>
+
+    <div th:replace="~{layout :: scripts}"></div>
+
+</body>
+
+</html>

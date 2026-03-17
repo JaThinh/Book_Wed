@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head th:replace="~{layout :: head}"></head>
+
+<body class="bg-gradient-primary">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-10 col-lg-12 col-md-9">
+                <div class="card o-hidden border-0 shadow-lg my-5">
+                    <div class="card-body p-0">
+                        <div class="row">
+                            <div class="col-lg-6 d-none d-lg-block bg-login-image"
+                                 style="background: url('https://dummyimage.com/600x800/4e73df/ffffff&text=Welcome+Bookstore'); background-size: cover;">
+                            </div>
+                            
+                            <div class="col-lg-6">
+                                <div class="p-5">
+                                    <div class="text-center">
+                                        <h1 class="h4 text-gray-900 mb-4">Chào mừng trở lại!</h1>
+                                    </div>
+                                    
+                                    <div th:if="${param.error}" class="alert alert-danger p-2 small">
+                                        Sai tài khoản hoặc mật khẩu.
+                                    </div>
+                                    <div th:if="${param.logout}" class="alert alert-success p-2 small">
+                                        Đăng xuất thành công.
+                                    </div>
+
+                                    <form class="user" th:action="@{/login}" method="post" autocomplete="off">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-user"
+                                                id="username" name="username" 
+                                                placeholder="Tên đăng nhập" 
+                                                required autofocus autocomplete="off">
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="password" class="form-control form-control-user"
+                                                id="password" name="password" 
+                                                placeholder="Mật khẩu" 
+                                                required autocomplete="new-password">
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="custom-control custom-checkbox small">
+                                                <input type="checkbox" class="custom-control-input" id="customCheck" name="remember-me">
+                                                <label class="custom-control-label" for="customCheck">Ghi nhớ đăng nhập</label>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary btn-user btn-block">
+                                            Đăng nhập
+                                        </button>
+                                        <hr>
+                                        <a href="/oauth2/authorization/google" class="btn btn-google btn-user btn-block">
+                                            <i class="fab fa-google fa-fw"></i> Đăng nhập với Google
+                                        </a>
+                                    </form>
+                                    <hr>
+                                    
+                                    <div class="text-center">
+                                        <a class="small" th:href="@{/forgot-password}">Quên mật khẩu?</a>
+                                    </div>
+
+                                    <div class="text-center">
+                                        <a class="small" th:href="@{/register}">Chưa có tài khoản? Đăng ký ngay!</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

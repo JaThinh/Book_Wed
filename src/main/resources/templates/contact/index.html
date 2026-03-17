@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head th:replace="~{layout :: head}"></head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <ul th:replace="~{layout :: sidebar}"></ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+
+                <nav th:replace="~{layout :: topbar}"></nav>
+
+                <div class="container-fluid">
+
+                    <h1 class="h3 mb-4 text-gray-800">Liên hệ & Góp ý</h1>
+
+                    <div class="row justify-content-center">
+                        <div class="col-xl-8 col-lg-9 col-md-10">
+
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3 bg-primary">
+                                    <h6 class="m-0 font-weight-bold text-white text-center text-uppercase">Gửi ý kiến
+                                        đóng góp</h6>
+                                </div>
+
+                                <div class="card-body p-5">
+                                    <form th:action="@{/contact}" th:object="${contactData}" method="post" class="user">
+
+                                        <div class="form-group">
+                                            <label class="font-weight-bold text-gray-800">Họ tên <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" th:field="*{fullName}" class="form-control"
+                                                placeholder="Nhập họ tên của bạn..." required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="font-weight-bold text-gray-800">Email liên hệ <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="email" th:field="*{email}" class="form-control"
+                                                placeholder="Nhập địa chỉ email..." required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="font-weight-bold text-gray-800">Nội dung tin nhắn <span
+                                                    class="text-danger">*</span></label>
+                                            <textarea th:field="*{message}" class="form-control" rows="5"
+                                                placeholder="Bạn muốn nhắn gửi điều gì..." required></textarea>
+                                        </div>
+
+                                        <hr>
+
+                                        <button type="submit"
+                                            class="btn btn-success btn-user btn-block font-weight-bold">
+                                            <i class="fas fa-paper-plane mr-2"></i> Gửi thông tin
+                                        </button>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <footer th:replace="~{layout :: footer}"></footer>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: scripts}"></div>
+
+</body>
+
+</html>

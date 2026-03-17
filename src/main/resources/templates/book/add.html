@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head th:replace="~{layout :: head}"></head>
+
+<body id="page-top">
+
+    <div id="wrapper">
+
+        <ul th:replace="~{layout :: sidebar}"></ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+
+                <nav th:replace="~{layout :: topbar}"></nav>
+
+                <div class="container-fluid">
+
+                    <h1 class="h3 mb-4 text-gray-800">Thêm sách mới</h1>
+
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Thông tin sách</h6>
+                                </div>
+                                <div class="card-body">
+                                    
+                                    <form th:action="@{/books/add}" th:object="${book}" method="post" enctype="multipart/form-data">
+                                        
+                                        <div class="form-row">
+                                            <div class="form-group col-md-6">
+                                                <label for="title">Tiêu đề <span class="text-danger">*</span></label>
+                                                <input type="text" class="form-control" id="title" th:field="*{title}" 
+                                                       placeholder="Nhập tên sách" required autofocus>
+                                                <small class="text-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></small>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label for="author">Tác giả</label>
+                                                <input type="text" class="form-control" id="author" th:field="*{author}" 
+                                                       placeholder="Nhập tên tác giả">
+                                                <small class="text-danger" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></small>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row">
+                                            <div class="form-group col-md-6">
+                                                <label for="price">Giá tiền <span class="text-danger">*</span></label>
+                                                <input type="number" class="form-control" id="price" th:field="*{price}" 
+                                                       placeholder="Nhập giá bán" required>
+                                                <small class="text-danger" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></small>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label for="category">Danh mục <span class="text-danger">*</span></label>
+                                                <select class="form-control" id="category" th:field="*{category}">
+                                                    <option value="">-- Chọn danh mục --</option>
+                                                    <option th:each="category : ${categories}" 
+                                                            th:value="${category.id}" 
+                                                            th:text="${category.name}"></option>
+                                                </select>
+                                                <small class="text-danger" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></small>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="imageFile">Hình ảnh bìa sách</label>
+                                            <div class="custom-file">
+                                                <input type="file" class="custom-file-input" id="imageFile" name="imageFile" accept="image/*">
+                                                <label class="custom-file-label" for="imageFile">Chọn file ảnh...</label>
+                                            </div>
+                                            <small class="form-text text-muted">Chỉ chấp nhận các file ảnh (.jpg, .png, .jpeg)</small>
+                                        </div>
+
+                                        <hr>
+                                        <button type="submit" class="btn btn-primary btn-icon-split">
+                                            <span class="icon text-white-50"><i class="fas fa-save"></i></span>
+                                            <span class="text">Lưu sách</span>
+                                        </button>
+                                        
+                                        <a th:href="@{/books}" class="btn btn-secondary btn-icon-split ml-2">
+                                            <span class="icon text-white-50"><i class="fas fa-arrow-left"></i></span>
+                                            <span class="text">Quay lại</span>
+                                        </a>
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <footer th:replace="~{layout :: footer}"></footer>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: scripts}"></div>
+
+    <script>
+        $('.custom-file-input').on('change', function() {
+            var fileName = $(this).val().split('\\').pop();
+            $(this).next('.custom-file-label').addClass("selected").html(fileName);
+        });
+    </script>
+
+</body>
+</html>

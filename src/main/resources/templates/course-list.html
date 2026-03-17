@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head"></head>
+<body>
+    <nav th:replace="layout :: header"></nav>
+
+    <div class="container">
+        <h2 class="text-center mb-4 text-uppercase text-primary mt-4">Danh sách môn học</h2>
+        <table class="table table-hover table-bordered align-middle text-center shadow-sm bg-white">
+            <thead class="table-primary">
+                <tr>
+                    <th>Mã môn</th>
+                    <th>Hình ảnh</th>
+                    <th>Tên môn học</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="course : ${courses}">
+                    <td class="fw-bold" th:text="${course.id}"></td>
+                    <td>
+                        <img th:src="${course.imageUrl}" alt="Img" class="rounded" width="80" height="80">
+                    </td>
+                    <td class="text-start ps-5 fs-5" th:text="${course.name}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer th:replace="layout :: footer"></footer>
+</body>
+</html>
